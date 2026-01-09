@@ -13,6 +13,7 @@ pkgdesc='Patched Telegram Desktop client without ads'
 arch=('x86_64')
 url="https://desktop.telegram.org/"
 license=('GPL3')
+options=('!debug')
 depends=(
   'abseil-cpp'
   'cairo'
