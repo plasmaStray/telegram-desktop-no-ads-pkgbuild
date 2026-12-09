@@ -8,7 +8,7 @@ _tinyasr_commit=e034289132667fa8e87dd8d474a4dc59d447b2dc
 _tinylid_commit=dc720ee2289ff0cbf5959a888294be1b928ac072
 _tmath_commit=07d318749f99f6fb876d94191fb816595eb32eb3
 _tmarkdown_commit=dd7cf4866be733acc1e22becc257143f4720c198
-pkgrel=1
+pkgrel=2
 pkgdesc='Patched Telegram Desktop client without ads'
 arch=('x86_64')
 url="https://desktop.telegram.org/"
@@ -98,7 +98,7 @@ source=(
     "tdesktop-rust.lib.rs"
 )
 sha256sums=(
-    "2c369048f3ad5b8af0fc072cb13a76724d1916a5f9c5ae3b5044c7a63dd8820a"
+    "c2c912baf269fb3dfdb9fea2058ef306c90c2f387d432e2a14715fee01c0b847"
     "SKIP"
     "SKIP"
     "SKIP"

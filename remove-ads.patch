@@ -1,7 +1,7 @@
 From 95768f2712ec7a3e1a345b7ef6d330d74df6b628 Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Wed, 22 Jun 2022 16:57:44 +0400
-Subject: [PATCH 01/18] Update gitignore
+Subject: [PATCH 01/17] Update gitignore
 
 ---
  .gitignore | 2 ++
@@ -24,7 +24,7 @@ index b260e8b2f0..3d3ebc4858 100644
 From 650b9890999a67f98a1de719053e3b402ba43b29 Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Wed, 22 Jun 2022 16:57:44 +0400
-Subject: [PATCH 02/18] Disable sponsored messages
+Subject: [PATCH 02/17] Disable sponsored messages
 
 ---
  Telegram/SourceFiles/data/components/sponsored_messages.cpp | 5 -----
@@ -53,7 +53,7 @@ index 049c70db00..1426dcef95 100644
 From d8660f7efd46c60e24d0d3f87a766504dc771c2f Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Mon, 1 Sep 2025 10:27:46 +0400
-Subject: [PATCH 03/18] Disable sponsored ads on videos
+Subject: [PATCH 03/17] Disable sponsored ads on videos
 
 ---
  Telegram/SourceFiles/data/components/sponsored_messages.cpp | 3 +--
@@ -80,7 +80,7 @@ index 1426dcef95..a5fdc75a22 100644
 From 5d993bf61e54c3eb91f7e407fd3c2a18b5d9eb6e Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Fri, 19 May 2023 17:51:54 +0400
-Subject: [PATCH 04/18] Cannot react
+Subject: [PATCH 04/17] Cannot react
 
 ---
  Telegram/SourceFiles/history/history_item.cpp | 16 +++-------------
@@ -134,7 +134,7 @@ index 08dd879938..ee0f094946 100644
 From 48437bc92e8a6e92d990cfc2745cc825a247a43c Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Mon, 22 May 2023 16:29:10 +0400
-Subject: [PATCH 05/18] Disable webpage preview on my messages
+Subject: [PATCH 05/17] Disable webpage preview on my messages
 
 ---
  Telegram/SourceFiles/apiwrap.cpp                             | 5 ++---
@@ -185,7 +185,7 @@ index bf7f4e6928..288239a096 100644
 From 4e25c414d88648c51c1fd2b7071449cd34544a85 Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Tue, 23 May 2023 17:08:09 +0400
-Subject: [PATCH 06/18] Disable webpage previews on other users messages
+Subject: [PATCH 06/17] Disable webpage previews on other users messages
 
 ---
  Telegram/SourceFiles/history/history_item.cpp | 30 ++-----------------
@@ -239,7 +239,7 @@ index ee0f094946..d432be1b68 100644
 From 65f5f4387dd95ccf1f60f7d3f548460e51c9941c Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Mon, 22 May 2023 17:11:53 +0400
-Subject: [PATCH 07/18] Disable context menu item N Reacted
+Subject: [PATCH 07/17] Disable context menu item N Reacted
 
 ---
  Telegram/SourceFiles/history/history_inner_widget.cpp          | 3 +--
@@ -278,14 +278,14 @@ index f9e661dd3e..8a75a1717f 100644
 2.56.1
 
 
-From fd251d1d681a7dcdd52663c2884bf1afbba13853 Mon Sep 17 00:00:00 2001
+From 2552845cb5805a39797949504c49a0814ed77c69 Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Wed, 24 May 2023 10:25:35 +0400
-Subject: [PATCH 08/18] Cannot pin messages; disabled PinnedBar
+Subject: [PATCH 08/17] Cannot pin messages; disabled PinnedBar
 
 ---
- Telegram/SourceFiles/data/data_peer.cpp         | 2 +-
- Telegram/SourceFiles/history/history_widget.cpp | 2 +-
+ Telegram/SourceFiles/data/data_peer.cpp                         | 2 +-
+ .../history/view/controls/history_view_top_controls.cpp         | 2 +-
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/Telegram/SourceFiles/data/data_peer.cpp b/Telegram/SourceFiles/data/data_peer.cpp
@@ -301,11 +301,11 @@ index 56f67234bc..53ae4e85d8 100644
  				: Result::Explicit())
  			: Result::Allowed();
  	} else if (const auto channel = asChannel()) {
-diff --git a/Telegram/SourceFiles/history/history_widget.cpp b/Telegram/SourceFiles/history/history_widget.cpp
-index 89327a1138..3566beed03 100644
---- a/Telegram/SourceFiles/history/history_widget.cpp
-+++ b/Telegram/SourceFiles/history/history_widget.cpp
-@@ -10053,7 +10053,7 @@ void HistoryWidget::checkPinnedBarState() {
+diff --git a/Telegram/SourceFiles/history/view/controls/history_view_top_controls.cpp b/Telegram/SourceFiles/history/view/controls/history_view_top_controls.cpp
+index cebeabe8bb..ccc02b10bb 100644
+--- a/Telegram/SourceFiles/history/view/controls/history_view_top_controls.cpp
++++ b/Telegram/SourceFiles/history/view/controls/history_view_top_controls.cpp
+@@ -830,7 +830,7 @@ void TopControls::checkPinnedBarState() {
  		}
  		return;
  	}
@@ -318,10 +318,10 @@ index 89327a1138..3566beed03 100644
 2.56.1
 
 
-From 739ba9299164afb5bee92d0db8f3841a60024387 Mon Sep 17 00:00:00 2001
+From 1a51e254fea484bb1c0d2cf8dda56e8b40fc6fb1 Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Wed, 24 May 2023 10:55:01 +0400
-Subject: [PATCH 09/18] Disable record button
+Subject: [PATCH 09/17] Disable record button
 
 ---
  Telegram/SourceFiles/history/history_widget.cpp           | 8 +-------
@@ -329,7 +329,7 @@ Subject: [PATCH 09/18] Disable record button
  2 files changed, 2 insertions(+), 14 deletions(-)
 
 diff --git a/Telegram/SourceFiles/history/history_widget.cpp b/Telegram/SourceFiles/history/history_widget.cpp
-index 3566beed03..fe259d8a02 100644
+index 89327a1138..b3568b2e1f 100644
 --- a/Telegram/SourceFiles/history/history_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_widget.cpp
 @@ -7170,13 +7170,7 @@ bool HistoryWidget::isSearching() const {
@@ -370,10 +370,10 @@ index 913cb2d31c..f72977f904 100644
 2.56.1
 
 
-From 3f87e4ab4cb64beb9300b77f97c52b3b2683400b Mon Sep 17 00:00:00 2001
+From 73046e32c97846b6f2bdf8b510f0da47428841f4 Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Wed, 24 May 2023 16:45:47 +0400
-Subject: [PATCH 10/18] Disable calls
+Subject: [PATCH 10/17] Disable calls
 
 ---
  .../view/history_view_top_bar_widget.cpp      | 25 +++----------------
@@ -422,40 +422,10 @@ index 4095ff9627..94d4c67be7 100644
 2.56.1
 
 
-From 7611cf493f7f4224b37145d5e581b83f19d65639 Mon Sep 17 00:00:00 2001
-From: vehlwn <36479428+vehlwn@users.noreply.github.com>
-Date: Thu, 25 May 2023 14:38:14 +0400
-Subject: [PATCH 11/18] Disable MUTE/UNMUTE button
-
----
- Telegram/SourceFiles/history/history_widget.cpp | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
-
-diff --git a/Telegram/SourceFiles/history/history_widget.cpp b/Telegram/SourceFiles/history/history_widget.cpp
-index fe259d8a02..f8076b4e19 100644
---- a/Telegram/SourceFiles/history/history_widget.cpp
-+++ b/Telegram/SourceFiles/history/history_widget.cpp
-@@ -7158,11 +7158,7 @@ bool HistoryWidget::isChoosingTheme() const {
- }
- 
- bool HistoryWidget::isMuteUnmute() const {
--	return _peer
--		&& ((_peer->isBroadcast() && !_peer->asChannel()->canPostMessages())
--			|| (_peer->isGigagroup() && !Data::CanSendAnything(_peer))
--			|| _peer->isRepliesChat()
--			|| _peer->isVerifyCodes());
-+	return false;
- }
- 
- bool HistoryWidget::isSearching() const {
--- 
-2.56.1
-
-
-From b47952821b5c9679fcfc50e0e78c6f41c4bb940d Mon Sep 17 00:00:00 2001
+From 5eef48ec04a104a9536e0d187eba1968c0998303 Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Thu, 28 Sep 2023 09:28:21 +0400
-Subject: [PATCH 12/18] Disable stories
+Subject: [PATCH 11/17] Disable stories
 
 ---
  Telegram/SourceFiles/data/data_peer.cpp                   | 5 -----
@@ -530,10 +500,10 @@ index fbf4026986..554693abff 100644
 2.56.1
 
 
-From a221c0bc2d6b6288cde968daff680b43df1006db Mon Sep 17 00:00:00 2001
+From 19524d15f05bf7f40fd8de6a5ae3e1ce71e8184e Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Wed, 8 Nov 2023 17:22:20 +0400
-Subject: [PATCH 13/18] Remove ability to copy monospace text via click
+Subject: [PATCH 12/17] Remove ability to copy monospace text via click
 
 ---
  Telegram/SourceFiles/core/ui_integration.cpp | 4 ----
@@ -558,10 +528,10 @@ index 16901b8a00..e3d54630ce 100644
 2.56.1
 
 
-From a2822d9596302ab2cd9e58c5b3412bd2ff385200 Mon Sep 17 00:00:00 2001
+From a51fddeebe7283e14823c576da4e88d98e96e00a Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Sun, 19 Nov 2023 12:23:06 +0400
-Subject: [PATCH 14/18] Disable background color on replies
+Subject: [PATCH 13/17] Disable background color on replies
 
 ---
  Telegram/SourceFiles/ui/chat/chat_style.h | 2 +-
@@ -584,10 +554,10 @@ index 315144c3b0..a3621c0f0c 100644
 2.56.1
 
 
-From 7a06ca2ae5f5d277660e71dc6cf9708df91c7fc8 Mon Sep 17 00:00:00 2001
+From a83d20a6771ea5c2bbe9f663a642a3f2b232676e Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Sun, 19 Nov 2023 12:56:39 +0400
-Subject: [PATCH 15/18] Disable background emoji on replies
+Subject: [PATCH 14/17] Disable background emoji on replies
 
 ---
  Telegram/SourceFiles/history/view/history_view_reply.cpp | 4 +---
@@ -612,10 +582,10 @@ index d9cf5f4188..bbfcabbef3 100644
 2.56.1
 
 
-From 9515f131374be821c33b36d0a6b837ff8f3b267f Mon Sep 17 00:00:00 2001
+From acc82f6d9859eee8cb79c1c6140ac72f202632d6 Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Tue, 12 Dec 2023 14:28:34 +0400
-Subject: [PATCH 16/18] Allow copying text from restricted posts
+Subject: [PATCH 15/17] Allow copying text from restricted posts
 
 ---
  .../history/history_inner_widget.cpp          |  4 ++--
@@ -710,10 +680,10 @@ index 77075ec711..07dac49c49 100644
 2.56.1
 
 
-From 1853def367a2897c9f2f4ef10a990e07e95302b8 Mon Sep 17 00:00:00 2001
+From 0a8ad0fc074295d46643da09ec7e28ce26720838 Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Wed, 4 Jun 2025 10:13:25 +0400
-Subject: [PATCH 17/18] Remove top bar suggestions with premium ads and
+Subject: [PATCH 16/17] Remove top bar suggestions with premium ads and
  birthdays
 
 ---
@@ -739,10 +709,10 @@ index 6d0c3eaf48..3797916cba 100644
 2.56.1
 
 
-From df16874f0ba937391bd951ab4af6207bfb67c6ca Mon Sep 17 00:00:00 2001
+From e27c17d16ee9fb267a4c719cbb5ea5d89a93c177 Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Mon, 6 Apr 2026 17:45:35 +0400
-Subject: [PATCH 18/18] Remove ai button on message input and image caption
+Subject: [PATCH 17/17] Remove ai button on message input and image caption
 
 ---
  Telegram/SourceFiles/history/history_widget.cpp             | 4 +---
@@ -750,10 +720,10 @@ Subject: [PATCH 18/18] Remove ai button on message input and image caption
  2 files changed, 2 insertions(+), 8 deletions(-)
 
 diff --git a/Telegram/SourceFiles/history/history_widget.cpp b/Telegram/SourceFiles/history/history_widget.cpp
-index f8076b4e19..58e9735c49 100644
+index b3568b2e1f..ba80d25411 100644
 --- a/Telegram/SourceFiles/history/history_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_widget.cpp
-@@ -7682,9 +7682,7 @@ bool HistoryWidget::hideExtraButtons() const {
+@@ -7686,9 +7686,7 @@ bool HistoryWidget::hideExtraButtons() const {
  }
  
  bool HistoryWidget::hasEnoughLinesForAi() const {
