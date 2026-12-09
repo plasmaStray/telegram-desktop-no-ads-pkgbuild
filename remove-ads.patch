@@ -1,4 +1,4 @@
-From 210452017fc4256c3d5cb56ea686195aff8d37e1 Mon Sep 17 00:00:00 2001
+From 95768f2712ec7a3e1a345b7ef6d330d74df6b628 Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Wed, 22 Jun 2022 16:57:44 +0400
 Subject: [PATCH 01/18] Update gitignore
@@ -8,10 +8,10 @@ Subject: [PATCH 01/18] Update gitignore
  1 file changed, 2 insertions(+)
 
 diff --git a/.gitignore b/.gitignore
-index 320c160d09..c429886293 100644
+index b260e8b2f0..3d3ebc4858 100644
 --- a/.gitignore
 +++ b/.gitignore
-@@ -74,3 +74,5 @@ settings.local.json
+@@ -75,3 +75,5 @@ settings.local.json
  
  # Generated changelog page (built by CI, deployed to GitHub Pages)
  /docs/changelog/
@@ -21,7 +21,7 @@ index 320c160d09..c429886293 100644
 2.56.1
 
 
-From ec2a55587f1a000f3cf04fa6486311dcfc522afa Mon Sep 17 00:00:00 2001
+From 650b9890999a67f98a1de719053e3b402ba43b29 Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Wed, 22 Jun 2022 16:57:44 +0400
 Subject: [PATCH 02/18] Disable sponsored messages
@@ -31,7 +31,7 @@ Subject: [PATCH 02/18] Disable sponsored messages
  1 file changed, 5 deletions(-)
 
 diff --git a/Telegram/SourceFiles/data/components/sponsored_messages.cpp b/Telegram/SourceFiles/data/components/sponsored_messages.cpp
-index ef9712037b..7ddf91a6bf 100644
+index 049c70db00..1426dcef95 100644
 --- a/Telegram/SourceFiles/data/components/sponsored_messages.cpp
 +++ b/Telegram/SourceFiles/data/components/sponsored_messages.cpp
 @@ -302,11 +302,6 @@ HistoryItem *SponsoredMessages::injectItem(
@@ -50,7 +50,7 @@ index ef9712037b..7ddf91a6bf 100644
 2.56.1
 
 
-From 9cfabcb23cf4c114b5468b1e702690b3f103b126 Mon Sep 17 00:00:00 2001
+From d8660f7efd46c60e24d0d3f87a766504dc771c2f Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Mon, 1 Sep 2025 10:27:46 +0400
 Subject: [PATCH 03/18] Disable sponsored ads on videos
@@ -60,7 +60,7 @@ Subject: [PATCH 03/18] Disable sponsored ads on videos
  1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/Telegram/SourceFiles/data/components/sponsored_messages.cpp b/Telegram/SourceFiles/data/components/sponsored_messages.cpp
-index 7ddf91a6bf..554d2472f6 100644
+index 1426dcef95..a5fdc75a22 100644
 --- a/Telegram/SourceFiles/data/components/sponsored_messages.cpp
 +++ b/Telegram/SourceFiles/data/components/sponsored_messages.cpp
 @@ -306,8 +306,7 @@ bool SponsoredMessages::canHaveFor(not_null<History*> history) const {
@@ -77,7 +77,7 @@ index 7ddf91a6bf..554d2472f6 100644
 2.56.1
 
 
-From eecda748e1311f10a4889ff3df84cf8a1a304648 Mon Sep 17 00:00:00 2001
+From 5d993bf61e54c3eb91f7e407fd3c2a18b5d9eb6e Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Fri, 19 May 2023 17:51:54 +0400
 Subject: [PATCH 04/18] Cannot react
@@ -87,10 +87,10 @@ Subject: [PATCH 04/18] Cannot react
  1 file changed, 3 insertions(+), 13 deletions(-)
 
 diff --git a/Telegram/SourceFiles/history/history_item.cpp b/Telegram/SourceFiles/history/history_item.cpp
-index 823e058643..9d2c9bb6f0 100644
+index 08dd879938..ee0f094946 100644
 --- a/Telegram/SourceFiles/history/history_item.cpp
 +++ b/Telegram/SourceFiles/history/history_item.cpp
-@@ -3819,19 +3819,7 @@ void HistoryItem::translationDone(
+@@ -3830,19 +3830,7 @@ void HistoryItem::translationDone(
  }
  
  bool HistoryItem::canReact() const {
@@ -111,7 +111,7 @@ index 823e058643..9d2c9bb6f0 100644
  }
  
  void HistoryItem::addPaidReaction(
-@@ -5556,6 +5544,7 @@ void HistoryItem::createComponentsHelper(HistoryItemCommonFields &&fields) {
+@@ -5583,6 +5571,7 @@ void HistoryItem::createComponentsHelper(HistoryItemCommonFields &&fields) {
  }
  
  void HistoryItem::setReactions(const MTPMessageReactions *reactions) {
@@ -119,7 +119,7 @@ index 823e058643..9d2c9bb6f0 100644
  	Expects(!_reactions);
  
  	if (changeReactions(reactions) && _reactions->hasUnread()) {
-@@ -5564,6 +5553,7 @@ void HistoryItem::setReactions(const MTPMessageReactions *reactions) {
+@@ -5591,6 +5580,7 @@ void HistoryItem::setReactions(const MTPMessageReactions *reactions) {
  }
  
  void HistoryItem::updateReactions(const MTPMessageReactions *reactions) {
@@ -131,7 +131,7 @@ index 823e058643..9d2c9bb6f0 100644
 2.56.1
 
 
-From 92821ec8970e92b1e648b4f4dcaef929f6807837 Mon Sep 17 00:00:00 2001
+From 48437bc92e8a6e92d990cfc2745cc825a247a43c Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Mon, 22 May 2023 16:29:10 +0400
 Subject: [PATCH 05/18] Disable webpage preview on my messages
@@ -142,10 +142,10 @@ Subject: [PATCH 05/18] Disable webpage preview on my messages
  2 files changed, 3 insertions(+), 5 deletions(-)
 
 diff --git a/Telegram/SourceFiles/apiwrap.cpp b/Telegram/SourceFiles/apiwrap.cpp
-index 0cbc7b93e9..5ee7f73d42 100644
+index 351caba7d1..70f9221ad5 100644
 --- a/Telegram/SourceFiles/apiwrap.cpp
 +++ b/Telegram/SourceFiles/apiwrap.cpp
-@@ -2437,7 +2437,7 @@ mtpRequestId ApiWrap::savePreparedDraftToCloud(
+@@ -2560,7 +2560,7 @@ mtpRequestId ApiWrap::savePreparedDraftToCloud(
  
  	auto flags = MTPmessages_SaveDraft::Flags(0);
  	const auto &textWithTags = draft.textWithTags;
@@ -154,7 +154,7 @@ index 0cbc7b93e9..5ee7f73d42 100644
  		flags |= MTPmessages_SaveDraft::Flag::f_no_webpage;
  	} else if (!draft.webpage.url.isEmpty()) {
  		flags |= MTPmessages_SaveDraft::Flag::f_media;
-@@ -4861,8 +4861,7 @@ void ApiWrap::sendMessage(
+@@ -5090,8 +5090,7 @@ void ApiWrap::sendMessage(
  			sendFlags |= MTPmessages_SendMessage::Flag::f_reply_to;
  			mediaFlags |= MTPmessages_SendMedia::Flag::f_reply_to;
  		}
@@ -182,7 +182,7 @@ index bf7f4e6928..288239a096 100644
 2.56.1
 
 
-From 9ca6fd7bbeb0db25af71c9ba66f670d899d0dd5b Mon Sep 17 00:00:00 2001
+From 4e25c414d88648c51c1fd2b7071449cd34544a85 Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Tue, 23 May 2023 17:08:09 +0400
 Subject: [PATCH 06/18] Disable webpage previews on other users messages
@@ -192,7 +192,7 @@ Subject: [PATCH 06/18] Disable webpage previews on other users messages
  1 file changed, 2 insertions(+), 28 deletions(-)
 
 diff --git a/Telegram/SourceFiles/history/history_item.cpp b/Telegram/SourceFiles/history/history_item.cpp
-index 9d2c9bb6f0..8d8b165a22 100644
+index ee0f094946..d432be1b68 100644
 --- a/Telegram/SourceFiles/history/history_item.cpp
 +++ b/Telegram/SourceFiles/history/history_item.cpp
 @@ -472,34 +472,8 @@ std::unique_ptr<Data::Media> HistoryItem::CreateMedia(
@@ -236,7 +236,7 @@ index 9d2c9bb6f0..8d8b165a22 100644
 2.56.1
 
 
-From 2b98ac943a6344b33938a784921770bc3f405574 Mon Sep 17 00:00:00 2001
+From 65f5f4387dd95ccf1f60f7d3f548460e51c9941c Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Mon, 22 May 2023 17:11:53 +0400
 Subject: [PATCH 07/18] Disable context menu item N Reacted
@@ -247,10 +247,10 @@ Subject: [PATCH 07/18] Disable context menu item N Reacted
  2 files changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/Telegram/SourceFiles/history/history_inner_widget.cpp b/Telegram/SourceFiles/history/history_inner_widget.cpp
-index cc9af61374..1b2aac5156 100644
+index 7d2ccd4605..2ccee88ce1 100644
 --- a/Telegram/SourceFiles/history/history_inner_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_inner_widget.cpp
-@@ -2925,8 +2925,7 @@ void HistoryInner::showContextMenu(QContextMenuEvent *e, bool showFromTouch) {
+@@ -2951,8 +2951,7 @@ void HistoryInner::showContextMenu(QContextMenuEvent *e, bool showFromTouch) {
  		return item;
  	};
  	const auto leaderOrSelf = groupLeaderOrSelf(_dragStateItem);
@@ -261,10 +261,10 @@ index cc9af61374..1b2aac5156 100644
  	const auto clickedReaction = ReactionIdOfLink(link);
  	const auto linkPhoneNumber = link
 diff --git a/Telegram/SourceFiles/history/view/history_view_context_menu.cpp b/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
-index 5e6d2e171a..645c4113c6 100644
+index f9e661dd3e..8a75a1717f 100644
 --- a/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_context_menu.cpp
-@@ -1784,8 +1784,7 @@ void FillContextMenuItems(
+@@ -1866,8 +1866,7 @@ void FillContextMenuItems(
  		: nullptr;
  	const auto hasSelection = !request.selectedItems.empty()
  		|| !request.selectedText.empty();
@@ -278,7 +278,7 @@ index 5e6d2e171a..645c4113c6 100644
 2.56.1
 
 
-From 901e1d7fea98b1a8f61672e18e2c1c24a585b733 Mon Sep 17 00:00:00 2001
+From fd251d1d681a7dcdd52663c2884bf1afbba13853 Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Wed, 24 May 2023 10:25:35 +0400
 Subject: [PATCH 08/18] Cannot pin messages; disabled PinnedBar
@@ -289,10 +289,10 @@ Subject: [PATCH 08/18] Cannot pin messages; disabled PinnedBar
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/Telegram/SourceFiles/data/data_peer.cpp b/Telegram/SourceFiles/data/data_peer.cpp
-index 33a0313c76..4ad7bf797d 100644
+index 56f67234bc..53ae4e85d8 100644
 --- a/Telegram/SourceFiles/data/data_peer.cpp
 +++ b/Telegram/SourceFiles/data/data_peer.cpp
-@@ -1772,7 +1772,7 @@ Data::RestrictionCheckResult PeerData::amRestricted(
+@@ -1823,7 +1823,7 @@ Data::RestrictionCheckResult PeerData::amRestricted(
  				: Result::Allowed())
  			: (right == ChatRestriction::PinMessages)
  			? ((user->flags() & UserDataFlag::CanPinMessages)
@@ -302,10 +302,10 @@ index 33a0313c76..4ad7bf797d 100644
  			: Result::Allowed();
  	} else if (const auto channel = asChannel()) {
 diff --git a/Telegram/SourceFiles/history/history_widget.cpp b/Telegram/SourceFiles/history/history_widget.cpp
-index 895fb7cd13..c5f59dcdc1 100644
+index 89327a1138..3566beed03 100644
 --- a/Telegram/SourceFiles/history/history_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_widget.cpp
-@@ -9877,7 +9877,7 @@ void HistoryWidget::checkPinnedBarState() {
+@@ -10053,7 +10053,7 @@ void HistoryWidget::checkPinnedBarState() {
  		}
  		return;
  	}
@@ -318,7 +318,7 @@ index 895fb7cd13..c5f59dcdc1 100644
 2.56.1
 
 
-From cf0cd6d3986f1598ea16dcfaf214902b14b638ec Mon Sep 17 00:00:00 2001
+From 739ba9299164afb5bee92d0db8f3841a60024387 Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Wed, 24 May 2023 10:55:01 +0400
 Subject: [PATCH 09/18] Disable record button
@@ -329,10 +329,10 @@ Subject: [PATCH 09/18] Disable record button
  2 files changed, 2 insertions(+), 14 deletions(-)
 
 diff --git a/Telegram/SourceFiles/history/history_widget.cpp b/Telegram/SourceFiles/history/history_widget.cpp
-index c5f59dcdc1..47f95cd214 100644
+index 3566beed03..fe259d8a02 100644
 --- a/Telegram/SourceFiles/history/history_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_widget.cpp
-@@ -6983,13 +6983,7 @@ bool HistoryWidget::isSearching() const {
+@@ -7170,13 +7170,7 @@ bool HistoryWidget::isSearching() const {
  }
  
  bool HistoryWidget::showRecordButton() const {
@@ -348,10 +348,10 @@ index c5f59dcdc1..47f95cd214 100644
  
  bool HistoryWidget::showInlineBotCancel() const {
 diff --git a/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp b/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp
-index b6aa03ebc2..0b26378f15 100644
+index 913cb2d31c..f72977f904 100644
 --- a/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp
 +++ b/Telegram/SourceFiles/history/view/controls/history_view_compose_controls.cpp
-@@ -3091,13 +3091,7 @@ void ComposeControls::orderControls() {
+@@ -3231,13 +3231,7 @@ void ComposeControls::orderControls() {
  }
  
  bool ComposeControls::showRecordButton() const {
@@ -370,7 +370,7 @@ index b6aa03ebc2..0b26378f15 100644
 2.56.1
 
 
-From eabb65b295530cb2f072ed4b0c9492d64cf51ff9 Mon Sep 17 00:00:00 2001
+From 3f87e4ab4cb64beb9300b77f97c52b3b2683400b Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Wed, 24 May 2023 16:45:47 +0400
 Subject: [PATCH 10/18] Disable calls
@@ -380,10 +380,10 @@ Subject: [PATCH 10/18] Disable calls
  1 file changed, 3 insertions(+), 22 deletions(-)
 
 diff --git a/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp b/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp
-index 6a1fae913f..c66cc557ab 100644
+index 4095ff9627..94d4c67be7 100644
 --- a/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_top_bar_widget.cpp
-@@ -1425,31 +1425,12 @@ void TopBarWidget::updateControlsVisibility() {
+@@ -1447,31 +1447,12 @@ void TopBarWidget::updateControlsVisibility() {
  		&& !isOneColumn
  		&& _controller->canShowThirdSection()
  		&& !_chooseForReportReason);
@@ -422,7 +422,7 @@ index 6a1fae913f..c66cc557ab 100644
 2.56.1
 
 
-From 697320fb6430476af22f9cc25b757531615d058a Mon Sep 17 00:00:00 2001
+From 7611cf493f7f4224b37145d5e581b83f19d65639 Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Thu, 25 May 2023 14:38:14 +0400
 Subject: [PATCH 11/18] Disable MUTE/UNMUTE button
@@ -432,10 +432,10 @@ Subject: [PATCH 11/18] Disable MUTE/UNMUTE button
  1 file changed, 1 insertion(+), 5 deletions(-)
 
 diff --git a/Telegram/SourceFiles/history/history_widget.cpp b/Telegram/SourceFiles/history/history_widget.cpp
-index 47f95cd214..14d3762bd4 100644
+index fe259d8a02..f8076b4e19 100644
 --- a/Telegram/SourceFiles/history/history_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_widget.cpp
-@@ -6971,11 +6971,7 @@ bool HistoryWidget::isChoosingTheme() const {
+@@ -7158,11 +7158,7 @@ bool HistoryWidget::isChoosingTheme() const {
  }
  
  bool HistoryWidget::isMuteUnmute() const {
@@ -452,7 +452,7 @@ index 47f95cd214..14d3762bd4 100644
 2.56.1
 
 
-From fbf5be3af10d9aa200c3a333a90362e23ac84cfa Mon Sep 17 00:00:00 2001
+From b47952821b5c9679fcfc50e0e78c6f41c4bb940d Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Thu, 28 Sep 2023 09:28:21 +0400
 Subject: [PATCH 12/18] Disable stories
@@ -465,10 +465,10 @@ Subject: [PATCH 12/18] Disable stories
  4 files changed, 2 insertions(+), 16 deletions(-)
 
 diff --git a/Telegram/SourceFiles/data/data_peer.cpp b/Telegram/SourceFiles/data/data_peer.cpp
-index 4ad7bf797d..8a3ecee6b1 100644
+index 53ae4e85d8..b69b9bfeba 100644
 --- a/Telegram/SourceFiles/data/data_peer.cpp
 +++ b/Telegram/SourceFiles/data/data_peer.cpp
-@@ -2019,11 +2019,6 @@ const Data::WallPaper *PeerData::wallPaper() const {
+@@ -2070,11 +2070,6 @@ const Data::WallPaper *PeerData::wallPaper() const {
  }
  
  bool PeerData::hasActiveStories() const {
@@ -481,10 +481,10 @@ index 4ad7bf797d..8a3ecee6b1 100644
  }
  
 diff --git a/Telegram/SourceFiles/dialogs/dialogs_row.cpp b/Telegram/SourceFiles/dialogs/dialogs_row.cpp
-index 78c1fcbee2..e19e908eb0 100644
+index 100468a3b3..38bffdc839 100644
 --- a/Telegram/SourceFiles/dialogs/dialogs_row.cpp
 +++ b/Telegram/SourceFiles/dialogs/dialogs_row.cpp
-@@ -517,7 +517,7 @@ void Row::PaintCornerBadgeFrame(
+@@ -518,7 +518,7 @@ void Row::PaintCornerBadgeFrame(
  	q.translate(framePadding, framePadding);
  	auto hq = std::optional<PainterHighQualityEnabler>();
  	const auto photoSize = context.st->photoSize;
@@ -494,10 +494,10 @@ index 78c1fcbee2..e19e908eb0 100644
  		hq.emplace(q);
  		const auto line = st::dialogsStoriesFull.lineTwice / 2.;
 diff --git a/Telegram/SourceFiles/dialogs/dialogs_widget.cpp b/Telegram/SourceFiles/dialogs/dialogs_widget.cpp
-index 46fd8e20cb..1d7b9ee923 100644
+index 4165ded96a..6d0c3eaf48 100644
 --- a/Telegram/SourceFiles/dialogs/dialogs_widget.cpp
 +++ b/Telegram/SourceFiles/dialogs/dialogs_widget.cpp
-@@ -243,12 +243,7 @@ Widget::Widget(
+@@ -256,12 +256,7 @@ Widget::Widget(
  , _chatsFilterForTopBarSuggestion(controller->activeChatsFilterCurrent())
  , _scroll(this)
  , _scrollToTop(_scroll, st::dialogsToUp)
@@ -512,10 +512,10 @@ index 46fd8e20cb..1d7b9ee923 100644
  , _peerSearch(&controller->session(), Api::PeerSearch::Type::WithSponsored)
  , _singleMessageSearch(&controller->session()) {
 diff --git a/Telegram/SourceFiles/info/profile/info_profile_widget.cpp b/Telegram/SourceFiles/info/profile/info_profile_widget.cpp
-index cb23bff258..27a4a89344 100644
+index fbf4026986..554693abff 100644
 --- a/Telegram/SourceFiles/info/profile/info_profile_widget.cpp
 +++ b/Telegram/SourceFiles/info/profile/info_profile_widget.cpp
-@@ -333,10 +333,6 @@ rpl::producer<QString> Widget::title() {
+@@ -343,10 +343,6 @@ rpl::producer<QString> Widget::title() {
  }
  
  rpl::producer<Dialogs::Stories::Content> Widget::titleStories() {
@@ -530,7 +530,7 @@ index cb23bff258..27a4a89344 100644
 2.56.1
 
 
-From defb66e6d32c5f797f81e10b556af178adc6c562 Mon Sep 17 00:00:00 2001
+From a221c0bc2d6b6288cde968daff680b43df1006db Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Wed, 8 Nov 2023 17:22:20 +0400
 Subject: [PATCH 13/18] Remove ability to copy monospace text via click
@@ -540,10 +540,10 @@ Subject: [PATCH 13/18] Remove ability to copy monospace text via click
  1 file changed, 4 deletions(-)
 
 diff --git a/Telegram/SourceFiles/core/ui_integration.cpp b/Telegram/SourceFiles/core/ui_integration.cpp
-index f504a14f33..df1b6c0a1b 100644
+index 16901b8a00..e3d54630ce 100644
 --- a/Telegram/SourceFiles/core/ui_integration.cpp
 +++ b/Telegram/SourceFiles/core/ui_integration.cpp
-@@ -431,10 +431,6 @@ std::shared_ptr<ClickHandler> UiIntegration::createLinkHandler(
+@@ -434,10 +434,6 @@ std::shared_ptr<ClickHandler> UiIntegration::createLinkHandler(
  		}
  	} break;
  
@@ -558,7 +558,7 @@ index f504a14f33..df1b6c0a1b 100644
 2.56.1
 
 
-From e69a82edaaaedc9f4fc5149aceeb931379d93475 Mon Sep 17 00:00:00 2001
+From a2822d9596302ab2cd9e58c5b3412bd2ff385200 Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Sun, 19 Nov 2023 12:23:06 +0400
 Subject: [PATCH 14/18] Disable background color on replies
@@ -568,10 +568,10 @@ Subject: [PATCH 14/18] Disable background color on replies
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/Telegram/SourceFiles/ui/chat/chat_style.h b/Telegram/SourceFiles/ui/chat/chat_style.h
-index e29ff92061..a84964ac7f 100644
+index 315144c3b0..a3621c0f0c 100644
 --- a/Telegram/SourceFiles/ui/chat/chat_style.h
 +++ b/Telegram/SourceFiles/ui/chat/chat_style.h
-@@ -52,7 +52,7 @@ inline constexpr auto kColorPatternsCount = Text::kMaxQuoteOutlines;
+@@ -54,7 +54,7 @@ inline constexpr auto kColorPatternsCount = Text::kMaxQuoteOutlines;
  inline constexpr auto kColorIndexCount = uint8(1 << 6);
  inline constexpr auto kSimpleColorIndexCount = uint8(7);
  
@@ -584,7 +584,7 @@ index e29ff92061..a84964ac7f 100644
 2.56.1
 
 
-From 91f4a0a8dde36ddbd83174037ba2768e89b5efe1 Mon Sep 17 00:00:00 2001
+From 7a06ca2ae5f5d277660e71dc6cf9708df91c7fc8 Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Sun, 19 Nov 2023 12:56:39 +0400
 Subject: [PATCH 15/18] Disable background emoji on replies
@@ -594,7 +594,7 @@ Subject: [PATCH 15/18] Disable background emoji on replies
  1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/Telegram/SourceFiles/history/view/history_view_reply.cpp b/Telegram/SourceFiles/history/view/history_view_reply.cpp
-index 0b546cacad..f2b68b1205 100644
+index d9cf5f4188..bbfcabbef3 100644
 --- a/Telegram/SourceFiles/history/view/history_view_reply.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_reply.cpp
 @@ -870,9 +870,7 @@ void Reply::paint(
@@ -612,7 +612,7 @@ index 0b546cacad..f2b68b1205 100644
 2.56.1
 
 
-From ae5eb63845192ab9281e0156afe86b348525de75 Mon Sep 17 00:00:00 2001
+From 9515f131374be821c33b36d0a6b837ff8f3b267f Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Tue, 12 Dec 2023 14:28:34 +0400
 Subject: [PATCH 16/18] Allow copying text from restricted posts
@@ -624,10 +624,10 @@ Subject: [PATCH 16/18] Allow copying text from restricted posts
  3 files changed, 7 insertions(+), 30 deletions(-)
 
 diff --git a/Telegram/SourceFiles/history/history_inner_widget.cpp b/Telegram/SourceFiles/history/history_inner_widget.cpp
-index 1b2aac5156..071455ef61 100644
+index 2ccee88ce1..469fe67cf7 100644
 --- a/Telegram/SourceFiles/history/history_inner_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_inner_widget.cpp
-@@ -3984,12 +3984,12 @@ void HistoryInner::showContextMenu(QContextMenuEvent *e, bool showFromTouch) {
+@@ -4015,12 +4015,12 @@ void HistoryInner::showContextMenu(QContextMenuEvent *e, bool showFromTouch) {
  }
  
  bool HistoryInner::hasCopyRestriction(HistoryItem *item) const {
@@ -643,10 +643,10 @@ index 1b2aac5156..071455ef61 100644
  
  bool HistoryInner::showCopyRestriction(HistoryItem *item) {
 diff --git a/Telegram/SourceFiles/history/view/history_view_list_widget.cpp b/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
-index ca4a29ebab..d89ff3c1a9 100644
+index 9f7c52cf20..08cabf198a 100644
 --- a/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
 +++ b/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
-@@ -2371,32 +2371,19 @@ bool ListWidget::isEmpty() const {
+@@ -2448,32 +2448,19 @@ bool ListWidget::isEmpty() const {
  }
  
  bool ListWidget::hasCopyRestriction(HistoryItem *item) const {
@@ -684,10 +684,10 @@ index ca4a29ebab..d89ff3c1a9 100644
  
  bool ListWidget::hasCopyRestrictionForSelected() const {
 diff --git a/Telegram/SourceFiles/media/view/media_view_overlay_widget.cpp b/Telegram/SourceFiles/media/view/media_view_overlay_widget.cpp
-index 227b52c641..de0c47b4e2 100644
+index 77075ec711..07dac49c49 100644
 --- a/Telegram/SourceFiles/media/view/media_view_overlay_widget.cpp
 +++ b/Telegram/SourceFiles/media/view/media_view_overlay_widget.cpp
-@@ -1474,17 +1474,7 @@ QSize OverlayWidget::flipSizeByRotation(QSize size) const {
+@@ -1489,17 +1489,7 @@ QSize OverlayWidget::flipSizeByRotation(QSize size) const {
  }
  
  bool OverlayWidget::hasCopyMediaRestriction(bool skipPremiumCheck) const {
@@ -701,7 +701,7 @@ index 227b52c641..de0c47b4e2 100644
 -	}
 -	return (_history && !_history->peer->allowsForwarding())
 -		|| (_message && _message->forbidsSaving())
--		|| (_history && _screenshotProtected);
+-		|| _screenshotProtected;
 +	return false;
  }
  
@@ -710,7 +710,7 @@ index 227b52c641..de0c47b4e2 100644
 2.56.1
 
 
-From b5b57c1014369559061787fe0356535aab9e1b4e Mon Sep 17 00:00:00 2001
+From 1853def367a2897c9f2f4ef10a990e07e95302b8 Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Wed, 4 Jun 2025 10:13:25 +0400
 Subject: [PATCH 17/18] Remove top bar suggestions with premium ads and
@@ -721,10 +721,10 @@ Subject: [PATCH 17/18] Remove top bar suggestions with premium ads and
  1 file changed, 4 deletions(-)
 
 diff --git a/Telegram/SourceFiles/dialogs/dialogs_widget.cpp b/Telegram/SourceFiles/dialogs/dialogs_widget.cpp
-index 1d7b9ee923..02cef83ca4 100644
+index 6d0c3eaf48..3797916cba 100644
 --- a/Telegram/SourceFiles/dialogs/dialogs_widget.cpp
 +++ b/Telegram/SourceFiles/dialogs/dialogs_widget.cpp
-@@ -625,10 +625,6 @@ Widget::Widget(
+@@ -672,10 +672,6 @@ Widget::Widget(
  	}
  
  	setupFrozenAccountBar();
@@ -739,21 +739,21 @@ index 1d7b9ee923..02cef83ca4 100644
 2.56.1
 
 
-From 97a0ef3e4fac58acff31341246537fde87af6709 Mon Sep 17 00:00:00 2001
+From df16874f0ba937391bd951ab4af6207bfb67c6ca Mon Sep 17 00:00:00 2001
 From: vehlwn <36479428+vehlwn@users.noreply.github.com>
 Date: Mon, 6 Apr 2026 17:45:35 +0400
 Subject: [PATCH 18/18] Remove ai button on message input and image caption
 
 ---
- .../SourceFiles/history/history_widget.cpp    |  4 +---
- .../ui/controls/compose_ai_button_factory.cpp | 24 -------------------
- 2 files changed, 1 insertion(+), 27 deletions(-)
+ Telegram/SourceFiles/history/history_widget.cpp             | 4 +---
+ .../SourceFiles/ui/controls/compose_ai_button_factory.cpp   | 6 +-----
+ 2 files changed, 2 insertions(+), 8 deletions(-)
 
 diff --git a/Telegram/SourceFiles/history/history_widget.cpp b/Telegram/SourceFiles/history/history_widget.cpp
-index 14d3762bd4..c5f3f8381e 100644
+index f8076b4e19..58e9735c49 100644
 --- a/Telegram/SourceFiles/history/history_widget.cpp
 +++ b/Telegram/SourceFiles/history/history_widget.cpp
-@@ -7498,9 +7498,7 @@ bool HistoryWidget::hideExtraButtons() const {
+@@ -7682,9 +7682,7 @@ bool HistoryWidget::hideExtraButtons() const {
  }
  
  bool HistoryWidget::hasEnoughLinesForAi() const {
@@ -765,40 +765,22 @@ index 14d3762bd4..c5f3f8381e 100644
  
  bool HistoryWidget::hasEnoughLinesForExpand() const {
 diff --git a/Telegram/SourceFiles/ui/controls/compose_ai_button_factory.cpp b/Telegram/SourceFiles/ui/controls/compose_ai_button_factory.cpp
-index a4051002f0..55333781e1 100644
+index 9aa167a705..fb98e08619 100644
 --- a/Telegram/SourceFiles/ui/controls/compose_ai_button_factory.cpp
 +++ b/Telegram/SourceFiles/ui/controls/compose_ai_button_factory.cpp
-@@ -36,30 +36,6 @@ base::options::toggle HideAiButtonOption({
- bool HasEnoughLinesForAi(
+@@ -37,11 +37,7 @@ base::options::toggle HideAiButtonOption({
+ bool CanComposeWithAi(
  		not_null<Main::Session*> session,
  		not_null<Ui::InputField*> field) {
 -	if (HideAiButtonOption.value()
 -		|| session->data().aiComposeTones().list().empty()) {
 -		return false;
 -	}
--	const auto &style = field->st().style;
--	const auto lineHeight = style.lineHeight
--		? style.lineHeight
--		: style.font->height;
--	const auto margins = field->fullTextMargins();
--	const auto contentHeight = field->height()
--		- margins.top()
--		- margins.bottom();
--	if (contentHeight < (3 * lineHeight)) {
--		return false;
--	}
--	const auto &text = field->getLastText();
--	if (text.size() > Data::PremiumLimits(session).messageLengthCurrent()) {
--		return false;
--	}
--	for (const auto &ch : text) {
--		if (!Text::IsTrimmed(ch) && !Text::IsReplacedBySpace(ch)) {
--			return true;
--		}
--	}
- 	return false;
+-	return HasSendText(field);
++    return false;
  }
  
+ bool HasEnoughLinesForAi(
 -- 
 2.56.1
 
