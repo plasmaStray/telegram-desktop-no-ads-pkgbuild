@@ -99,7 +99,7 @@ source=(
     "tdesktop-rust.lib.rs"
 )
 sha256sums=(
-    "c2c912baf269fb3dfdb9fea2058ef306c90c2f387d432e2a14715fee01c0b847"
+    "3495933b6afca2e6bdefde9c24cef3ed1b9e42c1805a2a968cad0c84fde046c1"
     "SKIP"
     "SKIP"
     "SKIP"
