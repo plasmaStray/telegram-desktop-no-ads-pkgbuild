@@ -1,6 +1,8 @@
 # Telegram Desktop build benchmark plan
 
-Status: planned; no benchmark runs have been made.
+Status: partial; one successful common N=4 run is recorded in
+`BENCHMARK_RESULTS.md`. A second run was stopped at the owner's request, so no
+median or comparison is available yet.
 
 ## Baseline candidate
 
