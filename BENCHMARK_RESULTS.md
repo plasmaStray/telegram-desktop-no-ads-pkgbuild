@@ -1,8 +1,7 @@
 # Telegram Desktop build benchmark results
 
-Status: partial. One successful AM5 common-settings run is available. The
-repeat was stopped at the owner's request before it produced a result. There
-is no median or per-machine comparison yet.
+Status: three successful AM5 common-settings runs are available. Their median
+is recorded below. No per-machine comparison is available yet.
 
 ## AM5 common settings, run 1
 
@@ -36,6 +35,40 @@ Stopped by the owner at about 17:44 local time on 2026-12-20, during the Rust
 build phase. The run did not reach the Telegram C++ build and has no benchmark
 time or memory result. It must start from a fresh build tree when resumed.
 
+## AM5 common settings, run 3
+
+- Baseline and package inputs: same as run 1; fresh build tree and source
+  extraction, with floating nested revisions pinned to the recorded run 1
+  revisions.
+- Jobs: CMake 4; Cargo 4; LTO settings unchanged.
+- Result: success, exit status 0; package built, not installed
+- Measured elapsed time: 4032.539 seconds
+- Sampled peak RSS of the build process tree: 23,186,804 KiB (about 22.1 GiB)
+- Sampled peak RSS of one process: 16,090,880 KiB (about 15.3 GiB)
+- Start state: 26,484,576 KiB MemAvailable; 8,388,604 KiB SwapFree
+
+## AM5 common settings, run 4
+
+- Baseline and package inputs: same as run 1; fresh build tree and source
+  extraction, with floating nested revisions pinned to the recorded run 1
+  revisions.
+- Jobs: CMake 4; Cargo 4; LTO settings unchanged.
+- Result: success, exit status 0; package built, not installed
+- Measured elapsed time: 4013.256 seconds
+- Sampled peak RSS of the build process tree: 23,171,708 KiB (about 22.1 GiB)
+- Sampled peak RSS of one process: 16,076,000 KiB (about 15.3 GiB)
+- Start state: 26,630,584 KiB MemAvailable; 8,089,232 KiB SwapFree;
+  load average 0.86, 1.02, 1.52
+
+## Summary
+
+Successful elapsed times: 5230.781, 4032.539, and 4013.256 seconds.
+The median is 4032.539 seconds (67.2 minutes). The range is 1217.525 seconds,
+or 30.2% of the median, so the repetitions show substantial variation. The
+three-run protocol is complete; investigate run conditions before treating
+this as a stable estimate. These AM5 numbers alone do not compare machine
+performance.
+
 ## Inputs for run 1
 
 Telegram release archive SHA-256:
@@ -44,7 +77,7 @@ Telegram release archive SHA-256:
 cf941bdd8045bf5c40e885efa1b36efd803027a3c54e50f2cb6bf19fcd92fac0
 ```
 
-PKGBUILD input hashes:
+PKGBUILD input hashes for run 1:
 
 ```text
 e3265a7c2ab16532b91031c14bb38ba4791f7fdbebb72040e5f665ba8e98976e  PKGBUILD
@@ -65,4 +98,12 @@ tinyasr    e034289132667fa8e87dd8d474a4dc59d447b2dc
 tinylid    dc720ee2289ff0cbf5959a888294be1b928ac072
 tmath      07d318749f99f6fb876d94191fb816595eb32eb3
 tmarkdown  dd7cf4866be733acc1e22becc257143f4720c198
+```
+
+Runs 3 and 4 used the same pinned `PKGBUILD`, patch and Rust shim inputs:
+
+```text
+43e7090b3e5b064035ff0206f2a3ae8bbd3362e5370c9b25b2f2d28903e89cdf  PKGBUILD
+3495933b6afca2e6bdefde9c24cef3ed1b9e42c1805a2a968cad0c84fde046c1  remove-ads.patch
+9c4e9d9a3eea9e0032a4126f289076f8bd3b6b7b350132061c8becbc21a5b228  tdesktop-rust.lib.rs
 ```

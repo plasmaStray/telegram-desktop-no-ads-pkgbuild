@@ -1,8 +1,8 @@
 # Telegram Desktop build benchmark plan
 
-Status: partial; one successful common N=4 run is recorded in
-`BENCHMARK_RESULTS.md`. A second run was stopped at the owner's request, so no
-median or comparison is available yet.
+Status: three successful common N=4 runs are recorded in
+`BENCHMARK_RESULTS.md`. The median is available, with substantial run-to-run
+variation; no per-machine comparison is available yet.
 
 ## Baseline candidate
 
@@ -44,9 +44,10 @@ a commit in the PKGBUILD. Keep build artifacts out of the manifest.
 
 - Use a new, empty build tree for every run and disable/verify the absence of
   ccache or another compiler cache.
-- Measure elapsed wall time in seconds with `/usr/bin/time -v`. Keep source
+- Measure elapsed wall time and sampled process-tree RSS. Keep source
   download/preparation outside the compile timer and record it separately if
-  measured.
+  measured. If `/usr/bin/time -v` is unavailable, state the sampler and
+  sampling interval, and label RSS as sampled.
 - Record baseline and source-manifest hashes, effective tool versions and
   flags, jobs, LTO settings, exit status, peak memory, and machine load state.
 - Run two successful repetitions per scenario. Report both times and their
@@ -67,5 +68,6 @@ record each diff and the effective flags.
 
 ## Approval gate
 
-Do not run a build or pilot until Dmitry explicitly authorizes builds in the
-Buzz channel.
+Dmitry cleared the initial authorization gate with his Buzz instruction to
+continue the benchmarks on 2026-12-20. Apply the same gate before any newly
+proposed scenario or settings change.
