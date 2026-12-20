@@ -2,6 +2,7 @@
 pkgname=telegram-desktop-no-ads
 pkgver=7.5.2
 _td_commit=d18edaa2992e9caf2968d44b5fb8bec52ebd1e66
+_tg_owt_commit=3c0cd50d09e268004a9b83702692760da415e3e4
 _tlottie_commit=92df98dc209bc39b1e567ec74a8c86a0af5239de
 _wallet_engine_commit=e59e0d89d7ee90c388bf36e3334c5b276f396697
 _tinyasr_commit=e034289132667fa8e87dd8d474a4dc59d447b2dc
@@ -12,7 +13,7 @@ pkgrel=2
 pkgdesc='Patched Telegram Desktop client without ads'
 arch=('x86_64')
 url="https://desktop.telegram.org/"
-license=('GPL3')
+license=('GPL-3.0-or-later WITH OpenSSL-exception')
 options=('!debug')
 depends=(
   'abseil-cpp'
@@ -26,6 +27,7 @@ depends=(
   'kcoreaddons'
   'libavif'
   'libdispatch'
+  'libdrm' # libdrm is dynamically loaded via dlopen by tg_owt
   'libfido2'
   'libgcc'
   'libheif'
@@ -71,15 +73,18 @@ makedepends=(
   'git'
   'glib2-devel'
   'gobject-introspection'
+  'libepoxy'
+  'libva'
   'qt6-shadertools'
   'gperf'
-  'libtg_owt'
   'microsoft-gsl'
   'ninja'
+  'protobuf'
   'python'
   'range-v3'
   'tl-expected'
   'vulkan-headers'
+  'yasm'
 )
 conflicts=("telegram-desktop")
 
@@ -90,6 +95,9 @@ source=(
     "remove-ads.patch"
     "https://github.com/telegramdesktop/tdesktop/releases/download/v${pkgver}/tdesktop-${pkgver}-full.tar.gz"
     "git+https://github.com/tdlib/td.git#tag=${_td_commit}"
+    "git+https://github.com/desktop-app/tg_owt.git#commit=${_tg_owt_commit}"
+    "git+https://gitlab.com/chromiumsrc/libyuv.git"
+    "git+https://github.com/cisco/sframe.git"
     "git+https://github.com/dkaraush/tlottie.git#commit=${_tlottie_commit}"
     "git+https://github.com/i582/wallet-engine.git#commit=${_wallet_engine_commit}"
     "git+https://github.com/dkaraush/tinyasr.git#commit=${_tinyasr_commit}"
@@ -108,69 +116,104 @@ sha256sums=(
     "SKIP"
     "SKIP"
     "SKIP"
+    "SKIP"
+    "SKIP"
+    "SKIP"
     "9c4e9d9a3eea9e0032a4126f289076f8bd3b6b7b350132061c8becbc21a5b228"
 )
 
 prepare() {
-    pushd tdesktop-$pkgver-full
-    patch --forward --strip=1 -i "${srcdir}/remove-ads.patch"
-    popd
-
     local patches="$srcdir/tdesktop-$pkgver-full/Telegram/ThirdParty/patches"
 
-    patch -d wallet-engine -Np1 -i "$patches/wallet-engine.patch"
-    cargo fetch --locked --manifest-path wallet-engine/bindgen/cpp/bindgen/Cargo.toml --target host-tuple
+    patch -d "$srcdir/tdesktop-$pkgver-full" -Np1 -i "$srcdir/remove-ads.patch"
 
-    install -Dm644 "$patches"/tdesktop_rust/Cargo.{toml,lock} -t tdesktop_rust/
-    install -Dm644 tdesktop-rust.lib.rs tdesktop_rust/src/lib.rs
+    cd "$srcdir/tg_owt"
+    git rm src/third_party/{abseil-cpp,libsrtp}
+    git submodule init
+    git submodule set-url src/third_party/libyuv "$srcdir/libyuv"
+    git submodule set-url src/third_party/sframe/src "$srcdir/sframe"
+    git -c protocol.file.allow=always submodule update
 
-    cd tdesktop_rust
+    patch -d "$srcdir/wallet-engine" -Np1 -i "$patches/wallet-engine.patch"
+    cargo fetch --locked --manifest-path "$srcdir/wallet-engine/bindgen/cpp/bindgen/Cargo.toml" --target host-tuple
+
+    install -Dm644 "$patches"/tdesktop_rust/Cargo.{toml,lock} -t "$srcdir/tdesktop_rust/"
+    install -Dm644 "$srcdir/tdesktop-rust.lib.rs" "$srcdir/tdesktop_rust/src/lib.rs"
+
+    cd "$srcdir/tdesktop_rust"
     cargo fetch --locked --target host-tuple
 }
 
-build() {
+_build_tdesktop_rust() {
     # Build unified tdesktop_rust archive
     # Refer to upstream's tdesktop_rust part in snap/snapcraft.yaml
-    cd tdesktop_rust
+    cd "$srcdir/tdesktop_rust"
     export CARGO_PROFILE_RELEASE_LTO=true
     export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
     cargo rustc --frozen --lib --release --crate-type staticlib,cdylib
     install -Dm644 target/release/libtdesktop_rust.a -t install/lib/
-    install -Dm644 ../tlottie/include/tlottie.h -t install/include/tlottie/
-    install -Dm644 ../tinyasr/include/tinyasr.h -t install/include/tinyasr/
-    install -Dm644 ../tinylid/include/tinylid.h -t install/include/tinylid/
-    install -Dm644 ../tmath/include/tmath.h -t install/include/tmath/
-    cp -r ../tmath/replay/. install/include/tmath/
-    install -Dm644 ../tmarkdown/include/tmarkdown.h -t install/include/tmarkdown/
+    install -Dm644 "$srcdir"/tlottie/include/tlottie.h -t install/include/tlottie/
+    install -Dm644 "$srcdir"/tinyasr/include/tinyasr.h -t install/include/tinyasr/
+    install -Dm644 "$srcdir"/tinylid/include/tinylid.h -t install/include/tinylid/
+    install -Dm644 "$srcdir"/tmath/include/tmath.h -t install/include/tmath/
+    cp -r "$srcdir"/tmath/replay/. install/include/tmath/
+    install -Dm644 "$srcdir"/tmarkdown/include/tmarkdown.h -t install/include/tmarkdown/
     install -d install/include/wallet_engine
-    cargo run --frozen --manifest-path ../wallet-engine/bindgen/cpp/bindgen/Cargo.toml -- \
+    cargo run --frozen --manifest-path "$srcdir/wallet-engine/bindgen/cpp/bindgen/Cargo.toml" -- \
         --library --out-dir install/include/wallet_engine \
         target/release/libtdesktop_rust.so
-    cd ..
+}
 
-    # Build td
-    cmake -S td -B td/build \
+_build_td() {
+    cmake -S "$srcdir/td" -B "$srcdir/td/build-ninja" -G Ninja \
         -DCMAKE_BUILD_TYPE=None \
-        -DCMAKE_INSTALL_PREFIX="$PWD/td/install" \
+        -DCMAKE_INSTALL_PREFIX="$srcdir/td/install" \
+        -DCMAKE_INSTALL_LIBDIR=lib \
         -Wno-dev \
         -DTD_E2E_ONLY=ON
-    cmake --build td/build
-    cmake --install td/build
+    cmake --build "$srcdir/td/build-ninja"
+    cmake --install "$srcdir/td/build-ninja"
+}
 
-    # Build tdesktop
-    cmake -B build -S tdesktop-$pkgver-full -G Ninja \
+_build_tg_owt() {
+    cmake -S "$srcdir/tg_owt" -B "$srcdir/tg_owt/build" -G Ninja \
+        -DCMAKE_BUILD_TYPE=None \
+        -DCMAKE_INSTALL_PREFIX="$srcdir/tg_owt/install" \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DBUILD_SHARED_LIBS=OFF
+    cmake --build "$srcdir/tg_owt/build"
+    cmake --install "$srcdir/tg_owt/build"
+}
+
+_build_tdesktop() {
+    local linker_flags="${LDFLAGS:-}"
+    if [[ "${CXXFLAGS:-} ${LDFLAGS:-}" == *-flto* ]]; then
+        # Limit GCC's LTO workers and partitions during the final link.
+        linker_flags+=" -flto=1 -flto-partition=balanced --param=lto-partitions=8 -Wl,--no-keep-memory"
+    fi
+
+    cmake -S "$srcdir/tdesktop-$pkgver-full" -B "$srcdir/build" -G Ninja \
         -DCMAKE_VERBOSE_MAKEFILE=ON \
-        -DCMAKE_INSTALL_PREFIX="/usr" \
+        -DCMAKE_EXE_LINKER_FLAGS="$linker_flags" \
+        -DCMAKE_INSTALL_PREFIX=/usr \
         -DCMAKE_INSTALL_LIBEXECDIR=lib \
-        -Dtde2e_DIR="$PWD/td/install/lib/cmake/tde2e" \
-        -DCMAKE_PREFIX_PATH="$PWD/tdesktop_rust/install" \
+        -Dtde2e_DIR="$srcdir/td/install/lib/cmake/tde2e" \
+        -Dtg_owt_DIR="$srcdir/tg_owt/install/lib/cmake/tg_owt" \
+        -DCMAKE_PREFIX_PATH="$srcdir/tdesktop_rust/install" \
         -DCMAKE_BUILD_TYPE=None \
         -DDESKTOP_APP_USE_PACKAGED_FONTS=ON \
         -DTDESKTOP_API_ID=611335 \
         -DTDESKTOP_API_HASH=d524b414d21f4d37f08684c1df41ac9c
-    cmake --build build
+    cmake --build "$srcdir/build"
+}
+
+build() {
+    _build_tdesktop_rust
+    _build_td
+    _build_tg_owt
+    _build_tdesktop
 }
 
 package() {
-    DESTDIR="$pkgdir" cmake --install build
+    DESTDIR="$pkgdir" cmake --install "$srcdir/build"
 }
